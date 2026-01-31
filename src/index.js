@@ -1,17 +1,28 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import MovieCard from "./components/MovieCard";
+const App = () => {
+  const movies = [
+    { title: "Inception", year: 2010, description: "A mind-bending thriller." },
+    { title: "The Lion King", year: 1994, description: "A Disney classic." },
+    { title: "Interstellar", year: 2014, description: "" },
+  ];
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+  return (
+    <>
+      {movies.map((movie) => (
+        <MovieCard
+          title={movie.title}
+          year={movie.year}
+          description={
+            movie.description ? movie.description : "filmis agwera carielia"
+          }
+        />
+      ))}
+    </>
+  );
+};
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
